@@ -19,6 +19,7 @@
   - `08-environments.md` — 環境分類（雪/沙漠/森林/水下/太空/洞穴/室內/白天都市）
   - `09-gameplay-modes.md` — 玩法分類（平台/飛行/基地建設/開放地形/俯視角等）
   - `10-performance-budgets-mobile.md` — 量化效能預算、手機觸控與驗收清單
+  - `11-astra-showcase-top20.md` — GPT-6.3 Astra 作品集遊戲與 3D 前十名分析
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 ## 安裝方式
