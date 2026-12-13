@@ -15,6 +15,11 @@
   - `04-railgun-drone-ink-night.md` — 無人機射擊、墨線/夜間雙風格、怪物群（Laser Drone vs Spider Swarm）
   - `05-tokyo-platform-realism.md` — 月台探索、烘焙光場與年代切換（Kōenji Station）
   - `06-cc0-asset-sources.md` — CC0 素材來源與 Free Game 3D Assets 插件分析
+  - `07-realistic-characters-faces.md` — 寫實人物與真人臉
+  - `08-environments.md` — 環境分類（雪/沙漠/森林/水下/太空/洞穴/室內/白天都市）
+  - `09-gameplay-modes.md` — 玩法分類（平台/飛行/基地建設/開放地形/俯視角等）
+  - `10-performance-budgets-mobile.md` — 量化效能預算、手機觸控與驗收清單
+- `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 ## 安裝方式
 

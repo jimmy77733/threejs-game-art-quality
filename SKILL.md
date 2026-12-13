@@ -103,6 +103,10 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 | 靜態場景極致光影 | 離線探針光場烘焙、8K 靜態陰影、CC0 PBR 壓 KTX2（注意桌面限定） | 05 Tokyo |
 | 卡通賽車/休閒 | RoundedBox 倒角、Canvas 招牌字、Reflector 路面、前景框景 | 本檔前半 |
 | 缺道具/貼圖/貼花 | CC0 素材庫挑件、記錄來源與授權、壓縮後用 | 06 CC0 素材 |
+| 寫實人物/真人臉 | 臉貼圖＋五官起伏頭模＋獨立眼睛，NPC 三級 LOD | 07 人物真人臉 |
+| 雪/沙漠/森林/水下/太空/洞穴/室內/白天都市 | 依環境對照表選色彩腳本、太陽仰角、霧與密度 | 08 環境分類 |
+| 平台/飛行/基地建設/開放地形/俯視角/卡牌桌面 | 依玩法對照表定相機、讀圖性與細節花在哪 | 09 玩法分類 |
+| 效能/手機/驗收 | 三級預算表、自適應解析度、降級順序、驗收清單 | 10 效能預算 |
 
 ## 資產管線選型
 
@@ -129,5 +133,10 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - `references/04-railgun-drone-ink-night.md` — 無人機射擊、墨線/夜間雙風格、怪物群（Laser Drone vs Spider Swarm）
 - `references/05-tokyo-platform-realism.md` — 月台探索、烘焙光場與年代切換（Kōenji Station）
 - `references/06-cc0-asset-sources.md` — CC0 素材來源與 Free Game 3D Assets 插件分析
+- `references/07-realistic-characters-faces.md` — 寫實人物與真人臉（臉貼圖、皮膚、頭髮、NPC LOD）
+- `references/08-environments.md` — 環境分類（雪、沙漠、森林、水下、太空、洞穴、室內、白天都市等）
+- `references/09-gameplay-modes.md` — 玩法分類（平台、飛行、基地建設、開放地形、俯視角等）
+- `references/10-performance-budgets-mobile.md` — 量化效能預算、手機觸控與驗收清單
+- `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 拆解原則：只學做法與參數範圍，不複製對方程式碼與素材；標明證實與推測；畫面未親眼確認的作品在文件內明說。
