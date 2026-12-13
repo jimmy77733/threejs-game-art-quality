@@ -1,5 +1,5 @@
 name: "threejs_game_art_quality"
 title: "Three.js 遊戲美術品質打磨"
-description: "用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲染等級的建模、材質、光影與構圖方法，避免低面數基本幾何體拼湊感。"
+description: "用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲染或寫實氛圍等級的建模、材質、光影、構圖、人物動作與射擊回饋方法，避免低面數基本幾何體拼湊感。含 Foundry Shift、Vespers、Black Rain、Railgun、Tokyo Platform 拆解與 CC0 素材來源，按場景模式選方法，細節在 references/。"
 category: "Work and knowledge"
 include_in_prompt: true
