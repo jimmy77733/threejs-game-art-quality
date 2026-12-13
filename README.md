@@ -21,6 +21,7 @@
   - `10-performance-budgets-mobile.md` — 量化效能預算、手機觸控與驗收清單
   - `11-astra-showcase-top20.md` — GPT-6.3 Astra 作品集遊戲與 3D 前十名分析
   - `12-procedural-audio.md` — 程序化音效與音樂
+  - `13-mengto-cinder-flight-optics.md` — MengTo Cinder Flight 光學正確
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 ## 安裝方式
