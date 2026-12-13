@@ -23,6 +23,7 @@
   - `12-procedural-audio.md` — 程序化音效與音樂
   - `13-mengto-cinder-flight-optics.md` — MengTo Cinder Flight 光學正確
   - `14-walzer-code-music.md` — Walzer 程式碼音樂引擎
+  - `15-layered-scene-pipeline.md` — 八層場景建造管線
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 ## 安裝方式
