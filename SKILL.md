@@ -138,6 +138,7 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - `references/09-gameplay-modes.md` — 玩法分類（平台、飛行、基地建設、開放地形、俯視角等）
 - `references/10-performance-budgets-mobile.md` — 量化效能預算、手機觸控與驗收清單
 - `references/11-astra-showcase-top20.md` — GPT-6.3 Astra 作品集遊戲與 3D 前十名分析（證據分級、Blender Python 管線、persistent mode）
+- `references/12-procedural-audio.md` — 程序化音效與音樂（WebAudio 合成配方、空間音效、殘響、適應式音樂）
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 拆解原則：只學做法與參數範圍，不複製對方程式碼與素材；標明證實與推測；畫面未親眼確認的作品在文件內明說。
