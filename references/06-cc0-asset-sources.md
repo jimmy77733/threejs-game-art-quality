@@ -83,3 +83,15 @@
 3. 色空間照規矩：BaseColor/Decal/MatCap/Skybox 設 sRGB，其餘線性。
 4. 用統一的霧、調色、粗糙度範圍把不同來源的素材黏成一個世界。
 5. 上架平台前確認 AI 生成內容申報要求。
+
+## 00GameDevs — Three.js 特效/物件庫（2026-12-13 Jimmy 提供）
+
+- 網站：https://00gamedevs.com/zh-TW/ ，作者 @00vchannel。2026-12-13 查閱：共 148 件，**特效 95、物件 52、Shader 1**，全部 **MIT 授權**、可免費商用與修改，匯出為 ES JavaScript 模組（three@0.187.0、WebGL2），免註冊、免 API key。
+- 特效分類：投射物 10、鐳射光線 11、範圍特效 42、爆炸 16、龍卷風 4、煙霧 5、防禦 4、傳送 1、環境 1、畫面效果 1；法術系別火/冰/奧術/風暴/聖光/黑暗/自然/水/沙塵/星界等。每件標負載等級（輕量 57、標準 37、較高 1），網站可即時預覽、調參數、一鍵複製或下載。
+- 物件 52 件：火焰巨龍、獸人戰將、哥布林、水彩樹/灌木、松樹、草叢花叢、岩石石拱門、木柵欄屋頂模組、桌椅箱桶、金幣寶石藥水寶箱、劍匕首斧錘槍弓法杖盾、能量槍/脈衝步槍/電漿刃、推進背包、控制台反應爐貨櫃艙門天線無人機掃描器電池資料核心維修機器人、五種砲塔（雙管機砲/雷射/磁軌/飛彈/電弧）、飛彈。塔防與基地建設可直接取砲塔與科幻道具。
+- Shader 1 件：pixel-outline 像素描邊（3D 模型轉像素風＋卡通描邊，scene-renderer 型）。
+- **對 agent 最友善的設計**：有 llms.txt 與兩段式目錄——先讀精簡索引 https://00gamedevs.com/ai/index.json（約 35 KB，含 kind/id/分類/負載/大小），再抓單件規格 https://00gamedevs.com/ai/assets/{kind}/{id}.json（含參數、預設值、依賴 addons、download.sha256、可直接用的 minimalSnippet）。整合指南有繁中版 https://00gamedevs.com/ai/integration.zh-TW.md 。
+- 整合介面分三型：scene-object（group 加入場景＋每幀 update(delta)；注意 requiredRenderHook，有宣告的特效要用它的 render() 取代 renderer.render）、postprocess（接 EffectComposer）、scene-renderer（取代渲染管線）。未知型別不要猜，停下來查指南。
+- 優點：特效花俏且現成（符合「特效要花俏」標準）、MIT 可進公開 repo、參數可調、負載分級有實測方法標示、agent 可程式化挑選與驗證 sha256。
+- 代價與風險：單件特效 JS 約 628 KB（疑似內嵌共用 runtime，逐件下載會重複，多件使用前先檢查能否共用/去重，首載體積要量測）；綁 three@0.187.0，其他版本相容性未確認；WebGL2 基準，不宣稱 WebGPU；負載分級不是 FPS 保證，手機要實測；風格偏奇幻法術，寫實場景需調色收斂；下載後依指南回報 usage 是作者請求，是否回報由使用者決定，不自動執行外部 POST。
+- 用法紀律：挑件先讀 index.json 篩選、抓單件規格核對 sha256、記錄 id 與授權進 CREDITS、實際跑遊戲驗證起始/命中/結束/重播/釋放，不要只憑編譯通過。
