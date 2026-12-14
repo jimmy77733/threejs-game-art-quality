@@ -142,6 +142,7 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - `references/13-mengto-cinder-flight-optics.md` — MengTo Cinder Flight 光學正確（真實單位景深、體積散射、厚度透射、指針光源）
 - `references/14-walzer-code-music.md` — Walzer 程式碼音樂引擎（幾行 JS 一首歌、intensity 適應式分層、授權紅線）
 - `references/15-layered-scene-pipeline.md` — 八層場景建造管線（blockout→空氣，每層指標＋截圖驗收）
+- `references/16-gamedev-agent-skills.md` — awesome-gamedev-agent-skills 缺口分析（版本釘選、GLB 管線、game-feel 量化、router）
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 拆解原則：只學做法與參數範圍，不複製對方程式碼與素材；標明證實與推測；畫面未親眼確認的作品在文件內明說。

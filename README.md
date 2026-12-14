@@ -24,6 +24,7 @@
   - `13-mengto-cinder-flight-optics.md` — MengTo Cinder Flight 光學正確
   - `14-walzer-code-music.md` — Walzer 程式碼音樂引擎
   - `15-layered-scene-pipeline.md` — 八層場景建造管線
+  - `16-gamedev-agent-skills.md` — awesome-gamedev-agent-skills 缺口分析
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 ## 安裝方式
