@@ -12,3 +12,5 @@
 | `procedural-sfx.js` | WebAudio 程序化音效合成（槍聲/爆炸/命中/拾取，零音檔） | Black Rain、Foundry |
 
 使用原則：複製後依專案尺度調參數（半徑、閾值、池子大小），並在交付前截圖驗證效果，不要盲套數值。
+
+| `glb-loading.js` | GLB 載入管線（inspect、三 decoder、SkeletonUtils.clone） | awesome-gamedev-agent-skills |

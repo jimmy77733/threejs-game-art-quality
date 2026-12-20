@@ -15,7 +15,7 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 
 ## 建模造型
 
-- 全面淘汰尖角 Box，改用 three/addons 的 RoundedBoxGeometry 做倒角。importmap 加上 "three/addons/" 對應 https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/。
+- 全面淘汰尖角 Box，改用 three/addons 的 RoundedBoxGeometry 做倒角。importmap 加上 "three/addons/" 對應 https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/。
 
 - 用 LatheGeometry 做旋轉體（塔、燈柱、雪人、冰淇淋），TubeGeometry 做彎管與拱門，ExtrudeGeometry 做招牌、旗幟、雪花等有輪廓的造型。
 
@@ -55,13 +55,26 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 
 ## 效能與驗證
 
-- 守住效能預算。merged geometry、InstancedMesh、重用材質、pixelRatio 上限 1.75、陰影隔幀更新，目標一般筆電順跑。
+- 守住效能預算。merged geometry、InstancedMesh、重用材質、pixelRatio 起始 1.25–1.5、上限 1.75、陰影隔幀更新，目標一般筆電順跑。
 
 - 改美術時不要動玩法數值（速度、AI、轉向、碰撞、賽道形狀），除非使用者要求。改完與舊版 diff 確認數值未變。
 
 - 用 headless Chromium 截圖開始畫面與遊戲畫面，確認 console 無錯誤，自動駕駛或自動操作跑一段確認流程正常。CDN 被擋時用本機同一版 three 檔案 route 攔截。
 
 - 誠實回報未確認事項，例如真實 GPU 幀率、音效與手感。不要誇大完成度。
+
+## 任務路由（先讀對的 reference，不要整份讀）
+
+| 任務 | 先讀 |
+|---|---|
+| 新場景從零建 | 15 八層管線 + 08 環境 + 17 模組化 |
+| 射擊/破壞/怪物群 | 01 Foundry + 03 Black Rain + 04 Railgun |
+| 人物/真人臉/NPC | 07 人物 + 13 光學 |
+| GLB 外部模型載入 | 本檔 GLB 管線節 + 06 素材來源 |
+| 音效/音樂 | 12 程序音效 + 14 Walzer |
+| 效能/手機卡頓 | 10 效能預算 |
+| 玩法模式選型 | 09 玩法分類 |
+| 找素材/特效 | 06 CC0 素材 |
 
 ## 兩條品質路線
 
@@ -115,6 +128,15 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - **GLB 外部模型**：最快，但要換掉材質統一風格、量測體積、確認授權與骨骼動畫（Railgun）。
 - **CC0 素材挑件**：補 PBR、貼花、道具、Skybox；記錄素材 ID 與授權，AI 生成素材上架要申報（06）。
 
+## GLB 載入管線（2026-12-20 補，方法學自 awesome-gamedev-agent-skills，Apache-2.0）
+
+- **inspect 先行**：載入前先量測檔案（面數、貼圖數與尺寸、骨骼、動畫 clips、具名節點），再決定壓縮與 LOD，不要盲載。
+- **三 decoder 掛法**：DRACO（幾何壓縮）、Meshopt（幾何+動畫壓縮）、KTX2（GPU 貼圖）依檔案實際編碼掛對應 decoder；decoder 路徑自架或釘版 CDN，不要用 latest。
+- **複製角色用 SkeletonUtils.clone**，一般 clone 會讓蒙皮骨骼指向原模型，動畫全亂。
+- **gltf-transform optimize 陷阱**：預設會合併/改名具名節點，程式若靠節點名找槍口、眼睛、掛點，optimize 後要驗證名稱還在，或關閉相關步驟。
+- 載入後統一換材質/調 PBR 參數融入場景風格，量測首載體積，記錄來源與授權（06）。
+- 範例：`examples/glb-loading.js`。
+
 ## 人物與射擊（跨作品共識）
 
 - 部位判定用骨綁球/膠囊 hitbox，不用網格射線；爆頭、斷肢、跛行都從部位狀態衍生。
@@ -122,6 +144,23 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - hitscan 為主，曳光/雷射用筆觸條帶（多層、像素等寬、淡出變細）表現，不要只畫一條線。
 - 槍口光要照亮場景（事件光），這是射擊「進到世界裡」的關鍵。
 - 音效可全程序合成（WebAudio＋卷積殘響），零音檔；或 Worker 預渲染變體後播放。
+
+### 回饋量化表（game-feel，2026-12-20 補）
+
+| 等級 | trauma 震屏 | hit-stop | 粒子 | 用在 |
+|---|---|---|---|---|
+| small | 0.15–0.25 | 30–50ms | 5–10 | 普通命中、拾取 |
+| medium | 0.35–0.5 | 60–90ms | 15–30 | 重擊、擊殺 |
+| large | 0.6–0.8 | 100–150ms | 40+ | 爆炸、Boss 受擊 |
+
+- hit-stop 重疊取最大值不疊加；震屏用 real time 衰減（hit-stop 期間不凍結衰減）；提供無障礙開關可關震屏/閃光。
+
+## 版本與渲染器規則（2026-12-20 更新）
+
+- three.js 釘版 **r187**（importmap 用 three@0.187.0，不要 latest）；舊專案 0.160 寫法升級時注意：`Clock` 已廢棄改 `Timer`、小心負 delta、HDRLoader 改名、r155 後物理光照單位。
+- pixelRatio 起始 1.25–1.5，依效能自適應（10），不要一律拉滿。
+- **WebGPU 選型**：用自訂 GLSL shader 或 EffectComposer 後製鏈的專案用 WebGLRenderer；WebGPURenderer 只在全用 TSL/node material 且不依賴舊後製時考慮，兩者不要混。
+- EffectComposer 後製鏈結尾必加 **OutputPass** 做色調映射與色彩空間輸出，漏加畫面會灰/過曝。
 
 ## References（逐作拆解）
 
