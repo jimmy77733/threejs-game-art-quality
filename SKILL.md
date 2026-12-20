@@ -7,6 +7,8 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 
 ## 品質標準
 
+- **程式架構（Jimmy 2026-12-15 定）**：禁止單檔巨石一坨程式。index.html 只留入口，邏輯拆 ES modules 企業級分層（core／world／characters／systems／ui／utils＋config 集中數值），每檔單一職責附檔頭註解，共用模組相對 import 不複製，附 README 白話導覽。細節與拆分驗證流程見 `references/17-modular-architecture.md`，開工前先讀。
+
 - 以這套品質標準為準，不要低面數基本幾何體拼湊感（primitive kitbashing），要高品質卡通渲染、圓潤倒角造型、二三級細節拉滿、PBR 環境光照、程序化紋理、平面反射路面、前景巨型框景、明亮高飽和配色。
 
 - 先看參考作品的截圖或實機畫面，再動手。交付前把自己的截圖與參考截圖並排自評，差距明顯就繼續打磨，不要把半成品當完成。
@@ -186,6 +188,49 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - `references/14-walzer-code-music.md` — Walzer 程式碼音樂引擎（幾行 JS 一首歌、intensity 適應式分層、授權紅線）
 - `references/15-layered-scene-pipeline.md` — 八層場景建造管線（blockout→空氣，每層指標＋截圖驗收）
 - `references/16-gamedev-agent-skills.md` — awesome-gamedev-agent-skills 缺口分析（版本釘選、GLB 管線、game-feel 量化、router）
+- `references/sao-100-floors.md` — SAO 100 Floors 專案手冊精華（五階段位、八大鐵律、美術聖經、共用模組紅線、47/55/56 往 🟢 檢查清單）
+- `references/17-modular-architecture.md` — 模組化架構鐵律（禁止單檔巨石、企業級分層目錄、config 集中、共用模組沿用、README 白話導覽、拆分安全流程與對照驗證）
+- `references/18-scroll-shader-inspiration.md` — Scrolltide/React Bits 公開模式：捲動當時間軸、shader 氛圍層參數詞彙、提示詞分鏡寫法與付費紅線
 - `examples/` — 可直接複製的範例程式（假光池、命中回饋池、墨線描邊、自適應解析度、Canvas 招牌）
 
 拆解原則：只學做法與參數範圍，不複製對方程式碼與素材；標明證實與推測；畫面未親眼確認的作品在文件內明說。
+
+## Available connectors
+
+- [GitHub](/opt/hatch/connectors/github/CONNECTOR.md) for pushing the finished game to a public repo and GitHub Pages when the user asks.
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/hatch/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## AI 做遊戲流程教訓（PJ Ace 燒 1,000 美元經驗，2026-12-18 Jimmy 指定納入）
+
+來源：@PJaccetturo 長文（2026-12-17），他睡前給 Astra 一張整座城市參考圖＋自動儲值，醒來燒 1,000 美元遊戲很差；後由 Shikhar（12 小時城市、1,300 萬觀看）給 GAME.md 修正。精華：
+
+- **先做一條街，不要先做整座城市**：先選玩家第一眼的那一小段場景做到對，當之後所有內容的品質標準。參考圖給一棟建築正面、一個具體視角，不要給全景大圖。
+- **灰盒能跑之前花 0 元**：互動先用灰色方盒做通（走近、開門、穿過、關門），驗證完才換漂亮模型；換模型保留隱形碰撞盒、樞軸移到鉸鏈。壞掉先換回灰盒，分辨是動畫、位置還是模型問題。
+- **先鎖定角色再生成**：設計簡報先修正確認，才生成 3D；驗動畫時素體與著裝版同動作並看，腳都滑＝動畫問題，不用重生角色。
+- **找已解決問題的人**：畫面不對勁不要泛搜，找拆解影片正好解決該問題的那 20 秒交給 agent 學。
+- **預算算上討厭前六版**：好素材成本預估付好幾次；生成物面數要降到遊戲可用（範例 498 萬面→3 萬面）。
+- **問清楚多少能真的玩**：每段展示標明可遊玩／腳本錄影／生成影片，別被自己的 demo 騙；第一天先定驗收標準（具體情境測試，不是看截圖）。
+- **版本保留**：第二版更差要能拿回第一版；改一件事、比前後，不要一次全改。
+- **先核大比例再看小細節**：畫面假先查結構比例，別被小裝飾迷惑；世界要有放下控制器也在動的東西（生命感）。
+- **交付前 agent 自己驗證**：打開實際成品看過聽過再回報（他曾交付無聲錄音）。
+
+## 人物生成工具參考：Humanoit（2026-12-18 Jimmy 指定納入）
+
+來源：@azakhary 貼文（2026-12-16），MIT 開源 https://github.com/azakhary/humanoit ，瀏覽器版 humanoit.dev。Three.js 人體編輯器：解剖形體編輯、衣物建立與合身模擬、頭髮梳理、語音驅動臉部動畫、肌肉擠壓、牙齒/手腳特徵、虹膜細節，支援 Agentic MCP。瀏覽器可跑但需下載貼圖＋GPU helper（Apple silicon 上跑 Nvidia NeDO 模擬，未實測效能）。
+
+用途定位：人物外觀參數化生成的參考實作，做 NPC 客製化／角色編輯器時先看它的參數模型與 MCP 介面；MIT 可合法取用，取用時記錄出處。
+
+## UI 素材站視覺氛圍吸收（2026-12-18 Jimmy 指定 13 站）
+
+只學模式不複製碼；授權：Magic UI MIT、React Bits/Animate UI MIT+Commons Clause（可用產品不可轉售元件）、RetroUI/Uilora 免費+Pro 付費、MetalForge 付費（29 EUR，部分免費）、60fps/Godly 僅參考、Uiverse 逐件授權不一。
+
+- **背景氛圍分級**（React Bits/unlumen/Uilora）：粒子、網格、液態、鉻金屬、素描顆粒等背景 shader 只用在選單/結算/展示頁，遊玩中降到最低或關閉，避免搶操作注意力與效能。
+- **Shader 質感庫思路**（MetalForge）：雨玻璃、全息箔、煙霧、液態島等效果做成可調參數的材質預設（滑桿調參→產碼），稀有道具卡/獎勵畫面用全息箔，場景氛圍用雨玻璃/霧。
+- **文字動效**（Magic UI/React Bits/Animate UI）：標題逐字進場、漸層流動、描邊轉填滿（Uilora Stroke Fill），用在章節標題與勝利畫面；HUD 數字滾動計數不跳變。
+- **微互動回饋**（unlumen/SmoothUI/ForgeUI）：圖示 morph、spring 物理統一參數、完成打勾描邊動畫；遊戲內按鈕按壓縮放+陰影收縮同步。
+- **硬陰影可按感**（RetroUI）：選單按鈕可用主題色硬陰影+按壓位移，製造街機感；不套粗黑邊框到寫實場景。
+- **捲動/鏡頭驅動揭示**（Vengeance UI/Godly）：選單捲動連動內容揭示、大字排版+圖片出血做章節選擇畫面。
+- **動效細節參考**（60fps.design）：3D 吉祥物引導、卡片堆疊揭示、錯誤顏色脈衝，遊戲教學與結算畫面先來這找節奏。
