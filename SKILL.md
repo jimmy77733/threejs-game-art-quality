@@ -162,6 +162,10 @@ description: 用 Three.js 做遊戲或 3D 場景時，達到高品質卡通渲�
 - **WebGPU 選型**：用自訂 GLSL shader 或 EffectComposer 後製鏈的專案用 WebGLRenderer；WebGPURenderer 只在全用 TSL/node material 且不依賴舊後製時考慮，兩者不要混。
 - EffectComposer 後製鏈結尾必加 **OutputPass** 做色調映射與色彩空間輸出，漏加畫面會灰/過曝。
 
+## 交叉引用
+
+- 做遊戲預告片／發表影片：讀 launch-film skill（`~/workspace/custom-skills/launch_film/SKILL.md`）的導演方法論，本 skill 負責錄製的 3D 素材品質。
+
 ## References（逐作拆解）
 
 做對應場景前先讀對應文件，每份含畫面觀察、做法拆解、優點、代價、適用對照表、實作步驟與不要照抄清單：
